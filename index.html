@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallady Barbershop by Robert Mihai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black:#080808;--bg-dark:#0e0e0e;--bg-mid:#141414;--bg-card:#1a1a1a;
+    --brick:#b84b18;--brick-light:#d45f22;--brick-muted:#5a2a10;
+    --cream:#f0e6d3;--cream-muted:#9a8060;--white:#f5f0ea;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg-dark);color:var(--cream);font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.7;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,rgba(184,75,24,0.025)0px,rgba(184,75,24,0.025)1px,transparent 1px,transparent 32px),repeating-linear-gradient(90deg,rgba(184,75,24,0.015)0px,rgba(184,75,24,0.015)1px,transparent 1px,transparent 64px);pointer-events:none;z-index:0;}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:rgba(8,8,8,0.95);border-bottom:1px solid rgba(184,75,24,0.3);backdrop-filter:blur(10px);}
+  .nav-logo{font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:0.3em;color:var(--brick-light);text-decoration:none;}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream-muted);text-decoration:none;transition:color 0.3s;}
+  .nav-links a:hover{color:var(--brick-light);}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;overflow:hidden;
+    background-color:#180804;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='68'%3E%3Crect width='136' height='68' fill='%23180804'/%3E%3Crect x='2' y='3' width='64' height='28' rx='1' fill='%23943418'/%3E%3Crect x='70' y='3' width='64' height='28' rx='1' fill='%238a3014'/%3E%3Crect x='0' y='37' width='32' height='28' rx='0' fill='%23903818'/%3E%3Crect x='36' y='37' width='64' height='28' rx='1' fill='%239a3a1a'/%3E%3Crect x='104' y='37' width='32' height='28' rx='0' fill='%238c3015'/%3E%3C/svg%3E");
+    background-size:136px 68px;
+  }
+  .hero::before{content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 48%, rgba(10,4,2,0.52) 0%, rgba(10,4,2,0.80) 100%),
+      linear-gradient(180deg, rgba(10,4,2,0.60) 0%, rgba(10,4,2,0.40) 50%, rgba(10,4,2,0.72) 100%);
+    pointer-events:none;z-index:0;}
+  .hero::after{content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 55% 45% at 50% 45%, rgba(148,52,24,0.15) 0%, transparent 65%);
+    pointer-events:none;z-index:0;}
+  .corner{position:absolute;width:60px;height:60px;border-color:rgba(184,75,24,0.3);border-style:solid;}
+  .corner-tl{top:5.5rem;left:3rem;border-width:1px 0 0 1px;}.corner-tr{top:5.5rem;right:3rem;border-width:1px 1px 0 0;}
+  .corner-bl{bottom:3rem;left:3rem;border-width:0 0 1px 1px;}.corner-br{bottom:3rem;right:3rem;border-width:0 1px 1px 0;}
+
+  /* LOGO BADGE */
+  .logo-badge{position:relative;z-index:1;width:300px;height:300px;border-radius:50%;border:2px solid var(--brick);display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;background:rgba(10,10,10,0.95);animation:fadeIn 1.2s ease;box-shadow:0 0 70px rgba(184,75,24,0.2),inset 0 0 50px rgba(0,0,0,0.6);}
+  .logo-badge::before{content:'';position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(184,75,24,0.22);}
+  .logo-badge::after{content:'';position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(184,75,24,0.08);}
+  .logo-badge svg{width:248px;height:248px;}
+
+  .divider-line{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;margin:1rem 0;animation:fadeIn 1.3s ease;}
+  .divider-line span{height:1px;background:linear-gradient(to right,transparent,rgba(184,75,24,0.5),transparent);width:80px;}
+  .divider-line em{font-style:normal;color:var(--brick);font-size:0.75rem;}
+
+  .hero-title{position:relative;z-index:1;font-family:'Cinzel',serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:700;letter-spacing:0.12em;color:var(--white);line-height:1.1;animation:slideUp 1s ease 0.2s both;}
+  .hero-by{position:relative;z-index:1;font-family:'Cinzel',serif;font-size:clamp(0.6rem,1.2vw,0.75rem);letter-spacing:0.4em;color:var(--cream-muted);text-transform:uppercase;margin-top:0.8rem;animation:slideUp 1s ease 0.35s both;}
+  .hero-by strong{color:var(--brick-light);font-weight:600;}
+  .hero-slogan{position:relative;z-index:1;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:rgba(240,230,211,0.5);margin-top:2rem;animation:slideUp 1s ease 0.5s both;}
+  .hero-cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:0.7rem;margin-top:2.5rem;padding:0.95rem 2.5rem;background:var(--brick);border:1px solid var(--brick);color:#fff;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.3s;animation:slideUp 1s ease 0.65s both;}
+  .hero-cta:hover{background:var(--brick-light);border-color:var(--brick-light);box-shadow:0 0 30px rgba(184,75,24,0.35);transform:translateY(-1px);}
+
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;animation:fadeIn 2s ease 1.5s both;}
+  .scroll-hint span{font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.25em;color:rgba(154,128,96,0.5);text-transform:uppercase;}
+  .scroll-arrow{width:1px;height:30px;background:linear-gradient(to bottom,rgba(184,75,24,0.5),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+  @keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* SECTIONS */
+  section{position:relative;z-index:1;padding:5rem 2rem;}
+  .section-label{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--brick-light);text-align:center;display:block;margin-bottom:0.8rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:400;text-align:center;color:var(--white);margin-bottom:0.5rem;}
+  .section-title em{font-style:italic;color:var(--brick-light);}
+  .sep{display:flex;align-items:center;gap:1rem;max-width:300px;margin:1.2rem auto 2.5rem;}
+  .sep-line{flex:1;height:1px;background:rgba(184,75,24,0.25);}.sep-icon{font-size:0.7rem;color:var(--brick);}
+
+  /* ABOUT */
+  .about-inner{max-width:680px;margin:0 auto;text-align:center;}
+  .about-inner p{font-size:1.1rem;color:rgba(240,230,211,0.65);line-height:2;}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:600px;margin:3rem auto 0;background:rgba(184,75,24,0.15);border:1px solid rgba(184,75,24,0.15);}
+  .stat{background:var(--bg-dark);padding:1.8rem 1rem;text-align:center;}
+  .stat-num{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;color:var(--brick-light);display:block;}
+  .stat-label{font-size:0.8rem;color:var(--cream-muted);}
+
+  /* SERVICES */
+  .services-section{background:var(--bg-mid);border-top:1px solid rgba(184,75,24,0.12);border-bottom:1px solid rgba(184,75,24,0.12);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;max-width:980px;margin:0 auto;background:rgba(184,75,24,0.1);border:1px solid rgba(184,75,24,0.1);}
+  .service-card{background:var(--bg-card);padding:2.5rem 1.5rem;text-align:center;transition:background 0.3s;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--brick);transform:scaleX(0);transition:transform 0.3s;transform-origin:left;}
+  .service-card:hover{background:#1f1f1f;}.service-card:hover::before{transform:scaleX(1);}
+  .service-icon{font-size:1.6rem;margin-bottom:1rem;display:block;}
+  .service-name{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--white);margin-bottom:0.6rem;text-transform:uppercase;}
+  .service-desc{font-size:0.9rem;color:var(--cream-muted);line-height:1.6;margin-bottom:1.2rem;}
+  .service-price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brick-light);font-style:italic;}
+
+  /* BOOKING */
+  .booking-section{text-align:center;padding:6rem 2rem;max-width:680px;margin:0 auto;}
+  .booking-desc{color:rgba(240,230,211,0.55);font-size:1.1rem;margin-top:0.5rem;margin-bottom:3rem;line-height:1.9;}
+  .booking-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .btn-book{display:inline-flex;align-items:center;gap:0.6rem;padding:1rem 2.2rem;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.3s;border:1px solid;}
+  .btn-book.fresha{background:var(--brick);border-color:var(--brick);color:#fff;}
+  .btn-book.fresha:hover{background:var(--brick-light);border-color:var(--brick-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(184,75,24,0.3);}
+  .btn-book.mero{background:transparent;border-color:rgba(154,128,96,0.4);color:var(--cream-muted);}
+  .btn-book.mero:hover{border-color:var(--brick);color:var(--brick-light);}
+
+  /* LOCATION */
+  .location-section{background:var(--bg-mid);border-top:1px solid rgba(184,75,24,0.12);}
+  .location-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;max-width:860px;margin:3rem auto 0;}
+  .location-block h3{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.3em;color:var(--brick-light);text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(184,75,24,0.2);}
+  .location-block p{color:rgba(240,230,211,0.6);font-size:1rem;line-height:2;}
+  .location-block a{color:var(--brick-light);text-decoration:none;}.location-block a:hover{color:var(--cream);}
+  .hours-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(184,75,24,0.06);font-size:0.95rem;}
+  .hours-day{color:rgba(240,230,211,0.5);}.hours-time{color:var(--cream);}.hours-closed{color:rgba(184,75,24,0.4);font-style:italic;}
+
+  /* FOOTER */
+  footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-top:1px solid rgba(184,75,24,0.12);}
+  .footer-logo{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.35em;color:rgba(154,128,96,0.4);display:block;margin-bottom:0.5rem;}
+  .footer-copy{font-size:0.8rem;color:rgba(154,128,96,0.25);}
+
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--brick-muted);border-radius:2px;}
+  @media(max-width:768px){nav{padding:1rem 1.5rem;}.corner{display:none;}section{padding:3.5rem 1.5rem;}}
+  @media(max-width:480px){.nav-links{display:none;}.booking-buttons{flex-direction:column;align-items:center;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">PALLADY BARBERSHOP</a>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#programare">Programare</a></li>
+    <li><a href="#locatie">Locație</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+  <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+
+  <!-- LOGO BADGE cu SVG recreat dupa sigla reala -->
+  <div class="logo-badge">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+
+      <!-- PALLADY -->
+      <text x="100" y="24" text-anchor="middle" font-family="Cinzel,serif" font-size="13" font-weight="700" letter-spacing="5" fill="#d45f22">PALLADY</text>
+      <line x1="22" y1="31" x2="178" y2="31" stroke="#b84b18" stroke-width="0.7" opacity="0.55"/>
+
+      <!-- ═══ COMB — horizontal, drawn first (behind scissors) ═══ -->
+      <!-- Comb spine -->
+      <rect x="28" y="88" width="144" height="8" rx="2.5" fill="#ccc4b2"/>
+      <!-- Comb teeth (17 teeth) -->
+      <rect x="34"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="43"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="52"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="61"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="70"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="79"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="88"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="97"  y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="106" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="115" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="124" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="133" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="142" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="151" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+      <rect x="160" y="96" width="5" height="22" rx="1.5" fill="#ccc4b2"/>
+
+      <!-- ═══ SCISSORS — open blades, drawn on top ═══ -->
+
+      <!-- Left blade (filled tapered shape) -->
+      <path d="M 97 84  L 38 38  L 42 33  L 101 81  Z" fill="#ddd6c8" stroke="#b8b0a0" stroke-width="0.5"/>
+      <!-- Left blade inner edge shine -->
+      <line x1="100" y1="83" x2="42" y2="36" stroke="#f0ece4" stroke-width="0.8" opacity="0.4"/>
+
+      <!-- Right blade (filled tapered shape) -->
+      <path d="M 103 81  L 158 33  L 162 38  L 103 84  Z" fill="#ddd6c8" stroke="#b8b0a0" stroke-width="0.5"/>
+      <!-- Right blade inner edge shine -->
+      <line x1="100" y1="83" x2="158" y2="36" stroke="#f0ece4" stroke-width="0.8" opacity="0.4"/>
+
+      <!-- Left handle arm -->
+      <path d="M 99 86 C 94 92 84 98 74 106" stroke="#ddd6c8" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- Left finger ring outer -->
+      <circle cx="66" cy="114" r="13" stroke="#ddd6c8" stroke-width="4.5" fill="none"/>
+      <!-- Left finger ring inner hole -->
+      <circle cx="66" cy="114" r="5.5" stroke="#ddd6c8" stroke-width="2" fill="#0e0e0e"/>
+
+      <!-- Right handle arm -->
+      <path d="M 101 86 C 106 92 116 98 126 106" stroke="#ddd6c8" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- Right finger ring outer -->
+      <circle cx="134" cy="114" r="13" stroke="#ddd6c8" stroke-width="4.5" fill="none"/>
+      <!-- Right finger ring inner hole -->
+      <circle cx="134" cy="114" r="5.5" stroke="#ddd6c8" stroke-width="2" fill="#0e0e0e"/>
+
+      <!-- Pivot screw -->
+      <circle cx="100" cy="83" r="6" fill="#b84b18"/>
+      <circle cx="100" cy="83" r="3.5" fill="#d45f22"/>
+      <circle cx="100" cy="83" r="1.5" fill="#b84b18"/>
+
+      <!-- ═══ Bottom separator + text ═══ -->
+      <line x1="22" y1="137" x2="178" y2="137" stroke="#b84b18" stroke-width="0.7" opacity="0.55"/>
+
+      <!-- BARBERSHOP -->
+      <text x="100" y="155" text-anchor="middle" font-family="Cinzel,serif" font-size="15.5" font-weight="700" letter-spacing="2.5" fill="#f5f0ea">BARBERSHOP</text>
+
+      <!-- BY ROBERT MIHAI -->
+      <text x="100" y="170" text-anchor="middle" font-family="Cinzel,serif" font-size="7" letter-spacing="2" fill="#9a8060">BY ROBERT MIHAI</text>
+
+    </svg>
+  </div>
+
+  <div class="divider-line"><span></span><em>✦</em><span></span></div>
+  <h1 class="hero-title">PALLADY<br>BARBERSHOP</h1>
+  <p class="hero-by">by <strong>Robert Mihai</strong> &nbsp;·&nbsp; Sector 3, București</p>
+  <p class="hero-slogan">"Arta bărbieritului, reinterpretată."</p>
+  <a class="hero-cta" href="#programare">✂ &nbsp;Fă o programare</a>
+
+  <div class="scroll-hint"><div class="scroll-arrow"></div><span>Scroll</span></div>
+</section>
+
+<section>
+  <div class="about-inner">
+    <span class="section-label">Despre noi</span>
+    <h2 class="section-title">Tradiție. Stil. <em>Precizie.</em></h2>
+    <div class="sep"><div class="sep-line"></div><span class="sep-icon">✦</span><div class="sep-line"></div></div>
+    <p>La Pallady Barbershop, fiecare vizită este o experiență memorabilă. Robert Mihai îmbină tehnicile clasice ale bărbieritului tradițional cu estetica modernă, oferind o tunsoare care nu este doar un serviciu — ci o artă. Vino și descoperă ritualul îngrijirii masculine în inima cartierului Pallady.</p>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Satisfacție garantată</span></div>
+      <div class="stat"><span class="stat-num">✂</span><span class="stat-label">Tehnici tradiționale</span></div>
+      <div class="stat"><span class="stat-num">★★★★★</span><span class="stat-label">Recenzii clienți</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="servicii">
+  <span class="section-label">Ce oferim</span>
+  <h2 class="section-title">Serviciile <em>Noastre</em></h2>
+  <div class="sep"><div class="sep-line"></div><span class="sep-icon">✦</span><div class="sep-line"></div></div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">✂</span><p class="service-name">Tuns Clasic</p><p class="service-desc">Tunsoare la foarfecă sau mașinuță, adaptată formei feței tale.</p><span class="service-price">— lei</span></div>
+    <div class="service-card"><span class="service-icon">🪒</span><p class="service-name">Bărbierit</p><p class="service-desc">Bărbierit tradițional cu lamă dreaptă, prosop cald și balsam.</p><span class="service-price">— lei</span></div>
+    <div class="service-card"><span class="service-icon">🧔</span><p class="service-name">Contur Barbă</p><p class="service-desc">Modelare și definire precisă a bărbii sau mustății.</p><span class="service-price">— lei</span></div>
+    <div class="service-card"><span class="service-icon">👑</span><p class="service-name">Pachet Complet</p><p class="service-desc">Tuns + bărbierit + contur barbă. Experiența completă.</p><span class="service-price">— lei</span></div>
+  </div>
+</section>
+
+<section id="programare">
+  <div class="booking-section">
+    <span class="section-label">Rezervă acum</span>
+    <h2 class="section-title">Fă o <em>Programare</em></h2>
+    <div class="sep"><div class="sep-line"></div><span class="sep-icon">✦</span><div class="sep-line"></div></div>
+    <p class="booking-desc">Rezervă-ți locul online în câteva secunde.<br>Fără cozi, fără așteptare — venim pregătiți pentru tine.</p>
+    <div class="booking-buttons">
+      <a href="https://www.fresha.com" target="_blank" class="btn-book fresha">✂ &nbsp;Programare via Fresha</a>
+      <a href="https://mero.ro" target="_blank" class="btn-book mero">✦ &nbsp;Programare via Mero</a>
+    </div>
+  </div>
+</section>
+
+<section class="location-section" id="locatie">
+  <span class="section-label">Vino să ne vizitezi</span>
+  <h2 class="section-title">Locație & <em>Program</em></h2>
+  <div class="sep"><div class="sep-line"></div><span class="sep-icon">✦</span><div class="sep-line"></div></div>
+  <div class="location-grid">
+    <div class="location-block">
+      <h3>Adresă & Contact</h3>
+      <p>📍 Cartier Pallady<br>Sectorul 3, București</p><br>
+      <p>📞 <a href="tel:">— număr în curând —</a></p><br>
+      <p>📱 <a href="https://instagram.com" target="_blank">@palladybarbershop</a></p>
+    </div>
+    <div class="location-block">
+      <h3>Program</h3>
+      <div class="hours-row"><span class="hours-day">Luni</span><span class="hours-time">10:00 – 20:00</span></div>
+      <div class="hours-row"><span class="hours-day">Marți</span><span class="hours-time">10:00 – 20:00</span></div>
+      <div class="hours-row"><span class="hours-day">Miercuri</span><span class="hours-time">10:00 – 20:00</span></div>
+      <div class="hours-row"><span class="hours-day">Joi</span><span class="hours-time">10:00 – 20:00</span></div>
+      <div class="hours-row"><span class="hours-day">Vineri</span><span class="hours-time">10:00 – 20:00</span></div>
+      <div class="hours-row"><span class="hours-day">Sâmbătă</span><span class="hours-time">10:00 – 18:00</span></div>
+      <div class="hours-row"><span class="hours-day">Duminică</span><span class="hours-closed">Închis</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">PALLADY BARBERSHOP · BY ROBERT MIHAI · BUCUREȘTI</span>
+  <p class="footer-copy">© 2025 Pallady Barbershop. Toate drepturile rezervate.</p>
+</footer>
+
+</body>
+</html>
